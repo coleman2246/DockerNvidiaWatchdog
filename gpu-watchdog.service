@@ -1,0 +1,18 @@
+[Unit]
+Description=Docker NVIDIA GPU Watchdog
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+User=root
+Group=docker
+WorkingDirectory=/opt/gpu-watchdog
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/gpu-watchdog/.env
+ExecStart=/usr/bin/python3 /opt/gpu-watchdog/gpu_watchdog.py
+
+[Install]
+WantedBy=multi-user.target
